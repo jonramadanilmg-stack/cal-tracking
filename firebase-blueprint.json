@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user nutrition profile, biometrics, calorie targets, AI strictness, and AI notes.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "age": { "type": "number" },
+        "sex": { "type": "string", "enum": ["male", "female", "other"] },
+        "heightCm": { "type": "number" },
+        "startWeightKg": { "type": "number" },
+        "currentWeightKg": { "type": "number" },
+        "goalWeightKg": { "type": "number" },
+        "weeklyPaceKg": { "type": "number" },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["Sedentary", "Light", "Moderate", "Active", "Very Active"]
+        },
+        "customMaintenanceKcal": { "type": "number" },
+        "customBaselineEnabled": { "type": "boolean" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "trainingBonusKcal": { "type": "number" },
+        "selectedCoach": {
+          "type": "string",
+          "enum": ["santa_cruz", "bryan_johnson", "kate_tolo"]
+        },
+        "aiStrictness": {
+          "type": "string",
+          "enum": ["easy_going", "low", "normal", "high", "extreme"]
+        },
+        "calorieBlockers": { "type": "array" },
+        "onboardingCompleted": { "type": "boolean" },
+        "aiNotes": { "type": "string", "maxLength": 2000 },
+        "mealReminders": { "type": "boolean" },
+        "reminderTimes": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "age",
+        "sex",
+        "heightCm",
+        "startWeightKg",
+        "currentWeightKg",
+        "goalWeightKg",
+        "weeklyPaceKg",
+        "activityLevel",
+        "customBaselineEnabled",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "trainingBonusKcal",
+        "aiStrictness",
+        "aiNotes",
+        "mealReminders",
+        "reminderTimes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DayLog": {
+      "title": "DayLog",
+      "description": "Single calendar day nutrition, weight, hydration, and gym training log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "wentToGym": { "type": "boolean" },
+        "workoutType": { "type": "string", "maxLength": 100 },
+        "workoutCaloriesBurned": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "waterLiters": { "type": "number" },
+        "meals": { "type": "array" },
+        "supplements": { "type": "array" },
+        "micronutrients": { "type": "object" },
+        "totalCalories": { "type": "number" },
+        "totalProtein": { "type": "number" },
+        "totalCarbs": { "type": "number" },
+        "totalFat": { "type": "number" },
+        "totalFiber": { "type": "number" },
+        "totalPotassiumMg": { "type": "number" },
+        "totalSodiumMg": { "type": "number" },
+        "totalSugarG": { "type": "number" },
+        "confirmedFasting": { "type": "boolean" },
+        "estimatedFromAverage": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "date",
+        "wentToGym",
+        "workoutType",
+        "workoutCaloriesBurned",
+        "waterLiters",
+        "meals",
+        "totalCalories",
+        "totalProtein",
+        "totalCarbs",
+        "totalFat",
+        "totalFiber",
+        "totalPotassiumMg",
+        "totalSodiumMg",
+        "totalSugarG",
+        "updatedAt"
+      ]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "Chat message between the user and Bryan Johnson.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 6000 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "compacted": { "type": "boolean" },
+        "responseTimeMs": { "type": "number" },
+        "suggestedMeal": { "type": "object" }
+      },
+      "required": ["id", "userId", "dateKey", "role", "content", "timestamp", "compacted"]
+    },
+    "CoachDailySummary": {
+      "title": "CoachDailySummary",
+      "description": "AI-compacted summary of a past day's coaching conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "messageCount": { "type": "number" },
+        "compactedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "summary", "messageCount", "compactedAt"]
+    },
+    "SavedSupplement": {
+      "title": "SavedSupplement",
+      "description": "Reusable user supplement template saved for one-click daily logging.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nutrients": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "nutrients", "createdAt", "updatedAt"]
+    },
+    "FoodLibraryItem": {
+      "title": "FoodLibraryItem",
+      "description": "User-specific saved food/ingredient nutritional profile per 100g reused automatically when logging matching foods.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "normalizedName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caloriesPer100g": { "type": "number" },
+        "proteinPer100g": { "type": "number" },
+        "carbsPer100g": { "type": "number" },
+        "fatPer100g": { "type": "number" },
+        "fiberPer100g": { "type": "number" },
+        "potassiumMgPer100g": { "type": "number" },
+        "sodiumMgPer100g": { "type": "number" },
+        "sugarGPer100g": { "type": "number" },
+        "micronutrientsPer100g": { "type": "object" },
+        "sourceNote": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "normalizedName",
+        "caloriesPer100g",
+        "proteinPer100g",
+        "carbsPer100g",
+        "fatPer100g",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessRequest": {
+      "title": "AccessRequest",
+      "description": "Authorization request and approval status gating non-admin access to Tramonto AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "selectedCoach": {
+          "type": "string",
+          "enum": ["santa_cruz", "bryan_johnson", "kate_tolo"]
+        },
+        "aiStrictness": {
+          "type": "string",
+          "enum": ["easy_going", "low", "normal", "high", "extreme"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "denied", "blocked"]
+        },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "reviewedBy": { "type": "string", "maxLength": 320 }
+      },
+      "required": [
+        "userId",
+        "email",
+        "displayName",
+        "selectedCoach",
+        "aiStrictness",
+        "status",
+        "requestedAt",
+        "updatedAt"
+      ]
+    },
+    "PendingMealLog": {
+      "title": "PendingMealLog",
+      "description": "Durable pending, background-processing, or failed meal log prompt/photo persisted in Firebase until confirmed logged.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetDateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "requestedSlot": {
+          "type": "string",
+          "enum": ["Auto", "Breakfast", "Lunch", "Dinner", "Snacks"]
+        },
+        "previewLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageBase64": { "type": "string", "maxLength": 450000 },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "processing", "failed", "completed"]
+        },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "loggedMealId": { "type": "string", "maxLength": 128 },
+        "loggedMealTitle": { "type": "string", "maxLength": 120 },
+        "loggedMealSlot": {
+          "type": "string",
+          "enum": ["Breakfast", "Lunch", "Dinner", "Snacks"]
+        },
+        "loggedCalories": { "type": "number" },
+        "remindAfter": { "type": "string", "format": "date-time" },
+        "retryCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "targetDateKey",
+        "requestedSlot",
+        "previewLabel",
+        "status",
+        "retryCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile, goals, biometrics, calorie blockers, and AI notes."
+    },
+    "/users/{userId}/days/{dateKey}": {
+      "schema": { "$ref": "#/entities/DayLog" },
+      "description": "Daily nutrition, weight, water, and gym activity records keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/coachMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachMessage" },
+      "description": "User-scoped Bryan Johnson chat history."
+    },
+    "/users/{userId}/coachMemory/{dateKey}": {
+      "schema": { "$ref": "#/entities/CoachDailySummary" },
+      "description": "Compacted AI memory summaries of past days' Bryan Johnson conversations."
+    },
+    "/users/{userId}/savedSupplements/{supplementId}": {
+      "schema": { "$ref": "#/entities/SavedSupplement" },
+      "description": "Saved supplement templates for one-click daily logging."
+    },
+    "/users/{userId}/foodLibrary/{itemId}": {
+      "schema": { "$ref": "#/entities/FoodLibraryItem" },
+      "description": "Custom per-100g food and ingredient library persisted per user."
+    },
+    "/users/{userId}/pendingMeals/{jobId}": {
+      "schema": { "$ref": "#/entities/PendingMealLog" },
+      "description": "Pending, background, or failed meal prompts and compressed photos held until confirmed logged."
+    },
+    "/accessRequests/{userId}": {
+      "schema": { "$ref": "#/entities/AccessRequest" },
+      "description": "Per-user authorization requests reviewed by admin accounts (jonramadani.ada@gmail.com and cpmkingdom@gmail.com)."
+    }
+  }
+}

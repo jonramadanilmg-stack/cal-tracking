@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F3EC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tramonto AI" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Tramonto AI — Calorie &amp; Nutrition Tracker</title>
+    <meta name="description" content="Tramonto AI calorie and nutrition tracker with meal photo recognition, verified nutrition lookup, complete biomarker reserves, and Bryan Johnson coaching." />
+    <meta property="og:title" content="Tramonto AI — Calorie &amp; Nutrition Tracker" />
+    <meta property="og:description" content="Tramonto AI calorie and nutrition tracker with meal photo recognition, verified nutrition lookup, complete biomarker reserves, and Bryan Johnson coaching." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#F4F3EC] text-[#17261C] antialiased selection:bg-[#B5E655]/40 selection:text-[#17261C]">
+    <div id="pre-splash" style="position:fixed;inset:0;background:#000000;z-index:99;"></div>
+    <script>
+      if (window.location.search.indexOf('nosplash=1') !== -1) {
+        var el = document.getElementById('pre-splash');
+        if (el) el.remove();
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

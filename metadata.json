@@ -1,0 +1,8 @@
+{
+  "name": "Sprig",
+  "description": "Calorie and nutrition tracker with meal photo recognition, verified food nutrition lookup, macro insights, and AI nutrition coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
